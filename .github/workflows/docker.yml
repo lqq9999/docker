@@ -30,7 +30,6 @@ jobs:
     steps:
       - name: 校验输入
         run: |
-          # tag 留空时下面会自动生成日期版本号，所以这里只做提示，不再中断
           echo "tag=${{ github.event.inputs.tag }} latest=${{ github.event.inputs.latest }}"
           if [ -z "${{ github.event.inputs.tag }}" ]; then
             echo "未填 tag，本次将自动使用 v日期-时间 作为版本号"
@@ -160,7 +159,6 @@ jobs:
           node -e '
             const j = require("/tmp/sub.json");
             const outs = j.outbounds.filter((o) => !["selector","urltest","direct"].includes(o.type));
-            // 2 个优选（a.sin.fan、b.sin.fan:2053）+ 1 个直连端口（PUBLIC_PORTS=443）
             if (outs.length !== 3) { console.error("节点数应为 3，实际 " + outs.length); process.exit(1); }
             const tags = j.outbounds.map((o) => o.tag);
             if (new Set(tags).size !== tags.length) { console.error("存在重复 tag"); process.exit(1); }
